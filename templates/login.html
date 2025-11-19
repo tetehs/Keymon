@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Keymon - Logar</title>
+        <link rel="icon" type="image/png" href="https://i.ibb.co/2YKRhGqs/logocolorida.png">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    </head>
+
+    <body>
+        <div class="cabeçalho">
+            <div class="logo"> <a href="{{ url_for('feed') }}"> <img src="https://a.imagem.app/Brs13y.png"> </a> </div>
+                <div class="titulo"> <a href="{{ url_for('feed') }}">Keymon</a> </div>
+        </div>
+        <div class="wrapper">
+            <form action="/login" method="POST">
+                <h1>Login</h1>
+                
+                <div class="input-box">
+                    <input type="text" name="email" placeholder="Digite seu email" required>
+                    <i class='bx bxs-user'></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="senha" placeholder="Digite sua senha" required> 
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                
+                <P>Não possui cadastro? <a href="{{url_for('registro')}}" style=" margin-left: 0px; color: aliceblue;">registrar-se</a> 
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+            {% if erro %}
+                <p style="color:rgb(255, 238, 0); font-weight: bold;">{{ erro }}</p>
+            {% endif %}
+
+        </div>
+    </body>
+</html>

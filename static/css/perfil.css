@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}   
+
+.barra_lateral {
+    display: none;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1220px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+}
+
+.logo {
+    width: 80px;
+    padding-top: 5px;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+}
+
+.titulo {
+    font-size: 35px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+/* Estilos para a imagem do perfil */
+.logoperfil {
+    width: 80px;
+    padding-top: 5px;
+    margin-left: -300px; /* Ajuste de posição */
+}
+
+.logoperfil img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Tornar a imagem redonda */
+    object-fit: cover;  /* A imagem vai cobrir o espaço sem distorcer */
+}
+
+.imagem-perfil {
+    position: relative;
+    width: 200px;  /* Tamanho da imagem */
+    height: 200px;  /* Tamanho da imagem */
+    border-radius: 50%;  /* Torna a imagem redonda */
+    overflow: hidden;  /* Garante que a imagem não ultrapasse os limites do container */
+    margin-top: 20px;  /* Ajuste para dar um espaço do topo */
+    margin-left: 100px;
+    margin-top: 20px; 
+    top: 10px;
+}
+
+.imagem-perfil img {
+   
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    
+}
+
+form[enctype="multipart/form-data"] {
+    margin: -100px; 
+    margin-left: -1200px;
+    text-align: center;
+}
+
+form input[type="file"] {
+    background-color: #ffffff;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form button {
+    background-color: #10a148;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-left: 10px;
+    
+   
+}
+
+form button:hover {
+    background-color: #dfe226;
+}
+
+
+input[type="file"] {
+    display: none;
+}
+
+/* Botão estilizado */
+.botao-arquivo {
+    background-color: #ffffff;
+    color: #003f2e;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;  
+    transition: 0.5s;
+    margin-left: 100px;
+    
+}
+
+
+.botao-arquivo:hover {
+    background-color: #14c078b0;
+}
+
+.fundo_perfil {
+    background-color: rgba(0, 109, 67);
+    height: 800px;
+}
+
+
+
+.logado_perfil {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;              
+    font-size: 15px;               
+    color: #ffffff;                
+    position: relative;
+    top: -120px;
+    left: 330px;
+     
+
+}
+
+.logado_perfilnome {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;              
+    font-size: 22px;               
+    color: #ffffff;                
+    position: relative;
+    top: -120px;
+    left: 330px;
+       
+
+     }
+

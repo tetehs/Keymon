@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Keymon - jogo</title>
+        <link rel="icon" type="image/png" href="https://i.ibb.co/2YKRhGqs/logocolorida.png">
+        {% if 'usuario' in session and session['status'] in ['admin','mod'] %}
+            <title>Admin - jogo</title>
+            <link rel="icon" type="image/png" href="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+        {% endif %}   
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/estio.css') }}">
+        <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/venda.css') }}">
+    </head>
+    <body>
+        <label class="barra_lateral">
+            <input type="checkbox">
+            <div class="toggle">
+                <span class="top_line common"></span>
+                <span class="middle_line common"></span>
+                <span class="bottom_line common"></span>
+            </div>
+            <div class="slide">
+                <h1> MENU </h1>
+                <ul>
+                    {% if 'usuario' in session and session['id_usuario']%}
+                        <li><a href="{{ url_for('perfil') }}"> <img src="{{ url_for('static', filename='uploads/' + imagem_perfil )}}" alt="Perfil" class="foto-perfil-lateral">  {{session.usuario}} </a></li>
+                        <li><a href="{{url_for('carrinho')}}"> <i class='bxr  bx-cart' ></i> carrinho </a></li>
+                        <li><a href="{{url_for('carrinho')}}"> <i class="bxr bx-arrow-out-right-square-half" style="position: relative; left: 3px;"></i> Sair </a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}"> <i class='bx bxs-user' ></i> Login </a></li>
+                        <li><a href="{{ url_for('registro') }}"> <i class='bxr  bx-user-plus' ></i> Registrar-se </a></li>
+                    {% endif %}
+                </ul>
+            </div>   
+        </label>
+
+        <div class=".header"> 
+            <div class="cabeçalho">
+
+                {% if 'usuario' in session and session['status'] in ['cliente'] %}
+                    <div class="logo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> <img src="https://i.ibb.co/2YKRhGqs/logocolorida.png"> </a> </div>
+                    <div class="titulo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> Keymon </a> </div>
+                {% elif 'usuario' in session and session['status'] in ['admin','mod'] %}
+                    <div class="logo"> <a href="{{ url_for('admin', usuario=session['usuario']) }}"> <img src="https://i.ibb.co/GfQqM9hg/keymon-admin.png"> </a> </div>  
+                    <div class="titulo"> <a href="{{ url_for('admin', usuario=session['usuario']) }}"> Admin </a> </div>
+                {% else %}
+                    <div class="logo"> <a href="{{url_for('feed')}}"> <img src="https://i.ibb.co/2YKRhGqs/logocolorida.png"> </a> </div>
+                    <div class="titulo"> <a href="{{url_for('feed')}}"> Keymon </a> </div>
+                {% endif %}
+                        <div class="pesquisa">
+                            <form action="/pesquisa" method="POST">
+                                <input type="text" name="BUSCA" placeholder="Pesquise por jogos" required>
+                                <i class="bxr bx-search"> </i>
+                            </form>
+                        </div>
+                        
+            <div class="entrar"> 
+                    {% if 'usuario' in session and session['id_usuario']%}
+                    <a href="{{ url_for('carrinho') }}"><i class="bxr bx-cart"></i></a>
+                    <a href="{{ url_for('perfil') }}"> <img src="{{ url_for('static', filename='uploads/' + imagem_perfil )}}" alt="Perfil" class="foto-perfil"> {{session.usuario}} </a>
+                    <a href="{{ url_for('logout') }}" class="botao-logout"> <i class="bxr bx-arrow-out-right-square-half"> </i></a>
+                {% else %}
+                    <a href="{{ url_for('carrinho') }}"><i class="bxr bx-cart"></i></a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="">|</a>
+                    <a href="{{ url_for('registro') }}">Registrar-se</a>
+                {% endif %}
+            </div>
+        </div>
+        
+
+        <div class="fundovenda">
+            <div class="capasvenda"> 
+                <img src="{{ jogo.imagem_capa }}" alt="{{ jogo.titulo }}">
+                <figcaption> 
+                    <p> {{ jogo.titulo }} - Key </p> 
+                    <h4>{{ jogo.localizacao or "N/A" }}</h4> 
+                    <h2> Sobre o Jogo </h2> 
+                    <h5>{{ jogo.descricao }}</h5> 
+                </figcaption>
+                    <div class="fundocompra">
+                        <div class="botaocompra">
+                            <figcaption> 
+                                <p style="color: rgba(240, 248, 255, 0.507); font-size: 20px;"> A partir de </p> 
+                                <h1> R$ {{ "%.2f"|format(jogo.preco) }} </h1> 
+                                {% if session.get('usuario') %}
+                                    <form action="{{ url_for('adicionar_carrinho', id_jogo=jogo.id_jogo) }}" method="POST">
+                                        <button type="submit" style="color: aliceblue; font-size: 14px;">Adicionar ao carrinho</button>
+                                    </form>
+                                {% else %}
+                                    <a href="{{ url_for('login') }}"><button> <p>Faça login</p> </button></a>
+                                {% endif %}
+                            </figcaption>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery">
+                    <input type="radio" name="s" id="s1" checked>
+                    <input type="radio" name="s" id="s2">
+                    <input type="radio" name="s" id="s3">
+                    <input type="radio" name="s" id="s4">
+
+                    <div class="display">
+                        <div class="slide slide1">
+                        <iframe src="{{ jogo.trailer }}"
+                            title="Marvel's Spider-Man 2 - Official Trailer"
+                            frameborder="0"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowfullscreen></iframe>
+                        </div>
+                        <div class="slide slide2">
+                        <img src="{{ jogo.img_1 }}" alt="">
+                        </div>
+                        <div class="slide slide3">
+                        <img src="{{ jogo.img_2 }}" alt="">
+                        </div>
+                        <div class="slide slide4">
+                        <img src="{{ jogo.img_3 }}" alt="">
+                        </div>
+                    </div>
+
+                    <div class="thumbs">
+                        <label for="s1"><img src="{{ jogo.img_trailer }}" alt="Trailer"></label>
+                        <label for="s2"><img src="{{ jogo.img_1 }}" alt=""></label>
+                        <label for="s3"><img src="{{ jogo.img_2 }}" alt=""></label>
+                        <label for="s4"><img src="{{ jogo.img_3 }}" alt=""></label>
+                    </div>
+                </div>
+
+                    <form action="#" method="POST" style="display:inline;">
+                        <button type="submit"> <i class="bxr bx-x"> </i> </button>
+                    </form>
+
+                    <form action="{{ url_for('jogoedit'), link=jogo.link}}" method="POST" style="display:inline;">
+                        <button type="submit"> <i class='bxr  bx-pencil'></i> </button>
+                    </form>
+
+            </div>
+        </div>
+
+    </body>
+</html>

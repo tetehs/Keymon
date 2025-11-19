@@ -1,0 +1,70 @@
+body {
+    position: fixed;
+    width: 2000px;
+}
+
+.capasvenda {
+    padding: 20px;
+}
+
+.capasvenda img {
+    margin: 15px;
+    max-width: 300px; 
+    max-height: 400px; 
+    border: 2px solid black;
+    border-radius: 20px ;
+}
+
+.produto {
+    display: flex;
+}
+
+.produto p {
+    font-size: 23px;
+    color: aliceblue;
+    margin-top: 60px;
+    margin-bottom: 0px; 
+}
+
+.botão-preço {
+    width: 80%;
+    text-align: top;
+    
+}
+
+.botão-preço button {
+    background-color: rgb(54, 129, 100);
+    color: rgb(red, green, blue) ;        
+    padding: 15px 15px 15px;         
+    border: none;              
+    border-radius: 15px;         
+    font-size: 16px;            
+    cursor: pointer;
+    max-width: 300px ;
+    transition: background-color 0.5s ease;
+    position: absolute;
+    right: 25%;
+    top: 10% ;
+}
+
+.botao-preço  button:hover {
+
+    background-color: rgb(43, 212, 128);
+
+}
+
+.caixa {
+    margin-top: 10vh;
+    width: 100px;
+    background-color: rgb(7, 78, 51);
+    border: 2px solid rgb(255, 255, 255, .2);
+    backdrop-filter: blur(60px);
+    box-shadow: 0 0 10px rgb(0, 0, 0, 1.);
+    color: white;   
+    text-align: center;
+    border-radius: 15px;
+    padding: 150px 50px;
+    position: absolute;
+    right: 300px;
+    top: 5%;
+}

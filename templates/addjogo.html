@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Adiconar jogo</title>
+        <link rel="icon" type="image/png" href="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/addjogo.css') }}">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    </head>
+
+    <body>
+        
+        <div class="cabeçalho">
+            <div class="logo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> <img src="https://i.ibb.co/GfQqM9hg/keymon-admin.png"> </a> </div>
+                <div class="titulo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}">Admin</a> </div>
+        </div>
+
+        <div class="wrapper">
+            <form action="/addjogo" method="POST">
+                <h1>Adicionar jogo</h1>
+                <div class="form-grid">
+                    <div class="input-box">
+                        <input type="text" name="titulo" placeholder="Título do jogo" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="localizacao" placeholder="Região de ativção da key" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+                    
+                    <div class="input-box">
+                        <input name="descricao" placeholder="Descrição do jogo"></input>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="preco" placeholder="Preço (sem R$ ex: 1.00)" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="imagem_capa" placeholder="Link da imagem da capa" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="link" placeholder="Título simplificado" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="tags" placeholder="Tags para pesquisa" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="trailer" placeholder="Link do trailer" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="img_trailer" placeholder="Imagem do trailer" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+                    
+                    <div class="input-box">
+                        <input type="text" name="img_1" placeholder="Imagem do jogo" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="img_2" placeholder="Imagem do jogo" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="text" name="img_3" placeholder="Imagem do jogo" required>
+                        <i class='bx bxs-folder'></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn"> Adicionar Jogo </button>
+
+            </form>
+            
+                {% if erro %}
+                <p style="color:rgb(255, 238, 0); font-weight: bold;">{{ erro }}</p>
+                {% endif %}
+
+        </div>
+    </body>
+
+    

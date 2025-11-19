@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+
+.slide {
+    height: 160%;
+    width: 180px;
+    position: absolute;
+    background-color: rgba(0, 109, 67, 0.849);
+    backdrop-filter: blur(5px);
+    transition: 0.5s ease;
+    transform: translatex(-180px);
+    z-index: 1;
+}
+
+.slide h1{
+    color: white;
+    font-weight: 800;
+    text-align: center;
+    padding-left: 30px;
+    pointer-events: none;
+    position: relative;
+    top: 22px;
+    margin-bottom: 15px;
+}
+
+ul li{
+list-style: none;
+}
+
+label ul li a{
+    color: white;
+    font-weight: 500;
+    padding: 0px 0;
+    display: block;
+    text-transform: capitalize;
+    text-decoration: none;
+    transition: 0.2s ease-out;
+    margin-left: 12px;
+}
+
+label ul li:hover a{
+    color:white;
+    background-color: green;
+}
+
+label ul li a i {
+    width: 38px;
+    text-align: center;
+}
+
+label input {
+    display: none;
+    visibility: hidden;
+    -webkit-appearance: none;
+}
+
+label li img {
+    margin-left: 7px;
+}
+
+.toggle {
+    position: absolute;
+    height: 30px;
+    width: 30px;
+    top: 30px; 
+    left: 15px;
+    background: #fff;
+    z-index: 2;
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.toggle .common{
+
+    position: absolute;
+    height: 2px;
+    width: 20px;
+    background-color:rgb(19, 109, 75) ;
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+
+.toggle .top_line{
+
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.toggle .middle_line{
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.toggle .bottom_line{
+
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input:checked ~ .toggle .top_line{
+
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+}
+
+input:checked ~ .toggle .bottom_line{
+
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(-45deg);
+}
+
+input:checked ~ .toggle .middle_line{
+
+    opacity: 0;
+    transform: translatex(20px);
+}
+
+  input:checked ~ .slide{
+
+    transform: translatex(0);
+    box-shadow: 0 0 15px rgba(0,0,0,0.5) ;
+}
+
+.foto-perfil-lateral {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    top: 8px;
+    margin-right: 2px;
+}
+
+@media (max-width: 580px) {
+
+.toggle {
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    top: 32px; 
+    left: 20px;
+    background: #fff;
+    z-index: 2;
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.toggle .common{
+
+    position: absolute;
+    height: 2px;
+    width: 18px;
+    background-color:rgb(19, 109, 75) ;
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+
+}

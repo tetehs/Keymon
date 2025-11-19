@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(10, 68, 46);;
+    background-size: auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://i.ibb.co/0jgrBs73/backgroundcolorida.png");
+  background-repeat: repeat;
+  background-size: 800px 800px;
+  animation: deslizar 40s linear infinite;
+  filter: blur(12px); /* ← usa filter, não backdrop-filter */
+  z-index: -1;
+}
+
+@keyframes deslizar {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 800px 800px;
+  }
+}
+
+.wrapper {
+    position: absolute;
+    top: 150px;
+    width: 900px;
+    background-color: rgba(0, 109, 67);
+    border: 1px solid #1cd177;
+    backdrop-filter: blur(60px);
+    box-shadow: 0 0 10px rgb(0, 0, 0, 1.);
+    color: white;   
+    text-align: center;
+    border-radius: 15px;
+    padding: 10px 30px;
+    max-height: 850px;
+}
+
+
+.wrapper button a {
+    text-decoration: none;
+    color: black;
+}
+
+.wrapper .remember-forgot {
+    display: flex;
+    font-size: 14.5px;
+    margin: -15px 0 15px;
+}
+
+
+.wrapper .btn {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 30px;
+    background: rgb(255, 255, 255);
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    cursor:pointer;
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+    font-weight: 600
+}
+
+.wrapper i {
+    position: relative;
+    top: 4px;
+}
+
+.cabeçalho {
+    position: absolute;
+}
+
+.logo {
+    position: absolute;
+    top: 76px;
+    width: 80px;
+    right: 80px;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+}
+
+.titulo {
+    position: absolute;
+    font-size: 35px;
+    width: 80px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+    position: relative;
+    width: 80px;
+    top: 93px;
+}
+    
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.total-compra {
+    font-size: 30px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.info-jogo {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-align: justify;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #1cd177;
+}

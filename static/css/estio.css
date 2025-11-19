@@ -1,0 +1,1348 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}
+
+.barra_lateral {
+    display: none;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1220px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+}
+
+.logo {
+    width: 80px;
+    padding-top: 5px;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+}
+
+.foto-perfil {
+    position: relative;
+    top: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.titulo {
+    font-size: 35px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.cabeçalho .pesquisa {
+    position: relative;
+    color: aliceblue;
+    width: 500px;
+    height: 50px;
+    margin: 1.5%;
+    left: 80px;
+}
+
+.pesquisa {
+    padding-top: 5px;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid aliceblue;
+    border-radius: 40px;
+    font-size: 16px;
+    color: aliceblue;
+    padding: 0% 0px 0px 45px;
+}
+
+.pesquisa input::placeholder {
+    color: rgba(240, 248, 255, 0.466);
+}
+
+.pesquisa i {
+    position: absolute;
+    left: 15px;
+    font-size: 25px;
+    top: 32%;
+}
+
+.entrar {
+    color: aliceblue;
+    width: 450px;
+    text-align: right;
+    font-size: 20px;
+    padding: 30px;
+}
+
+.entrar a {
+    position: relative;
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.entrar i {
+    position: relative;
+    font-size: 25px;
+    top: 13%;
+}
+
+.fundo {
+    background-color: rgba(0, 109, 67);
+}
+
+.fundo button  {
+    background-color: rgb(9, 75, 53);
+    width: 200px;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin: 20px;
+}
+
+.fundo button p {
+    font-size: 20px;
+    color: aliceblue;
+    font-weight: bold;
+}
+
+.bg {
+    background-color: #12221a;
+    height: 400px;
+}
+
+.propagana {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.banner img {
+    height: 400px;
+}
+
+.capas {
+    display: flex;
+    gap: 40px;
+    margin: 41px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.capas a {
+    background-color: rgba(0, 0, 0, 0.603);
+    max-width: 227px;
+    max-height: 430px;
+    border: 1px solid rgba(255, 238, 0, 0.568);
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.capas figcaption {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.capas p {
+    color: rgba(240, 248, 255, 0.315);
+    font-size: 12px;
+    margin-bottom: -5px;
+}
+
+.capas h4 {
+    color: rgb(255, 230, 0);
+    margin-top: 5px;
+}
+
+.capas img {
+    width: 225px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.capas i {
+    width: 225px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 25px;
+    position: relative;
+    top: 28%;
+    left: 27%;
+    font-size: 100px;
+    color: rgba(255, 238, 0, 0.568);
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rodape p {
+    color: aliceblue;
+    text-align: justify;
+}
+
+.voltar button {
+    font-weight: normal;
+    color: aliceblue;
+    font-size: 15px;
+}
+
+.propaganda {
+    margin-top: 20px;
+    overflow: hidden;           
+    width: 100%;
+    max-height: 400px;              
+    background-color: #15ad61;
+    position: relative;
+}
+
+.carrossel {
+    display: flex;
+    width:max-content;         
+    animation: scroll 30s linear infinite;
+}
+
+.banner img {
+    width: 100%;           
+    height: 400px;                    
+    display: block;
+    transition: transform 0.5s ease; 
+    cursor: pointer;
+}
+
+.fundo img:hover {
+    transform: scale(1.04); 
+}
+
+
+/* Animação contínua */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}   
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}
+
+.barra_lateral {
+    display: block;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1024px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+    margin-left: 80px;
+}
+
+.logo {
+    width: 80px;
+    padding-top: 5px;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+}
+
+.titulo {
+    font-size: 35px;
+    padding-top: 17px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.cabeçalho .pesquisa {
+    position: relative;
+    color: aliceblue;
+    width: 500px;
+    height: 50px;
+    margin: 1.5%;
+    left: 140px;
+}
+
+.pesquisa {
+    padding-top: 5px;
+}
+
+.pesquisa input {
+    width: 88%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid aliceblue;
+    border-radius: 40px;
+    font-size: 16px;
+    color: aliceblue;
+    padding: 0% 0px 0px 45px;
+}
+
+.pesquisa input::placeholder {
+    color: rgba(240, 248, 255, 0.466);
+}
+
+.pesquisa i {
+    position: absolute;
+    left: 15px;
+    font-size: 25px;
+    top: 35%;
+}
+
+.entrar {
+    color: aliceblue;
+    width: 450px;
+    text-align: right;
+    font-size: 20px;
+    padding: 30px;
+    display: none;
+}
+
+.entrar a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.entrar i {
+    position: relative;
+    font-size: 25px;
+    top: 15%;
+}
+
+.fundo {
+    background-color: rgba(0, 109, 67);
+}
+
+.fundo button  {
+    background-color: rgb(9, 75, 53);
+    width: 200px;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin: 20px;
+}
+
+.fundo button p {
+    font-size: 20px;
+    color: aliceblue;
+    font-weight: bold;
+}
+
+.bg {
+    background-color: #12221a;
+    height: 400px;
+}
+
+.propagana {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.banner img {
+    height: 400px;
+}
+
+.capas {
+    display: flex;
+    gap: 40px;
+    margin: 41px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.capas a {
+    background-color: rgba(0, 0, 0, 0.603);
+    max-width: 227px;
+    max-height: 430px;
+    border: 1px solid rgba(255, 238, 0, 0.568);
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.capas figcaption {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.capas p {
+    color: rgba(240, 248, 255, 0.315);
+    font-size: 12px;
+    margin-bottom: -5px;
+}
+
+.capas h4 {
+    color: rgb(255, 230, 0);
+    margin-top: 5px;
+}
+
+.capas img {
+    width: 225px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rodape p {
+    color: aliceblue;
+    text-align: justify;
+}
+
+.voltar button {
+    font-weight: normal;
+    color: aliceblue;
+    font-size: 15px;
+}
+
+.propaganda {
+    margin-top: 20px;
+    overflow: hidden;           
+    width: 100%;
+    max-height: 400px;              
+    background-color: #15ad61;
+    position: relative;
+}
+
+.carrossel {
+    display: flex;
+    width:max-content;         
+    animation: scroll 30s linear infinite;
+}
+
+.banner img {
+    width: 100%;           
+    height: 400px;                    
+    display: block;
+    transition: transform 0.5s ease; 
+    cursor: pointer;
+}
+
+.fundo img:hover {
+    transform: scale(1.04); 
+}
+
+
+/* Animação contínua */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}   
+
+}
+
+/* Celular */
+
+@media (max-width: 580px) {
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}
+
+.barra_lateral {
+    display: block;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1024px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+    margin-left: 80px;
+}
+
+.logo {
+    width: 60px;
+    padding-top: 10px;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.titulo {
+    font-size: 30px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.cabeçalho .pesquisa {
+    position: relative;
+    color: aliceblue;
+    width: 220px;
+    height: 50px;
+    margin: 1.5%;
+    left: 30px;
+}
+
+.pesquisa {
+    padding-top: 13px;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid aliceblue;
+    border-radius: 40px;
+    font-size: 16px;
+    color: aliceblue;
+    padding: 0% 0px 0px 45px;
+}
+
+.pesquisa input::placeholder {
+    color: rgba(240, 248, 255, 0.466);
+}
+
+.pesquisa i {
+    position: absolute;
+    left: 15px;
+    font-size: 25px;
+    top: 50%;
+}
+
+.entrar {
+    color: aliceblue;
+    width: 450px;
+    text-align: right;
+    font-size: 20px;
+    padding: 30px;
+    display: none;
+}
+
+.entrar a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.entrar i {
+    position: relative;
+    font-size: 25px;
+    top: 15%;
+}
+
+.fundo {
+    background-color: rgba(0, 109, 67);
+}
+
+.fundo button  {
+    background-color: rgb(9, 75, 53);
+    width: 200px;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin: 20px;
+}
+
+.fundo button p {
+    font-size: 20px;
+    color: aliceblue;
+    font-weight: bold;
+}
+
+.bg {
+    background-color: #12221a;
+    height: 400px;
+}
+
+.propagana {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.banner img {
+    height: 200px;
+}
+
+.capas {
+    display: flex;
+    gap: 40px;
+    margin: 41px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.capas a {
+    background-color: rgba(0, 0, 0, 0.603);
+    max-width: 122px;
+    height: 275px;
+    border: 1px solid rgba(255, 238, 0, 0.568);
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.capas figcaption {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.capas p {
+    color: rgba(240, 248, 255, 0.315);
+    font-size: 12px;
+}
+
+.capas h4 {
+    color: rgb(255, 230, 0);
+    font-size: 10px;
+}
+
+.capas h1 {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.capas img {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rodape p {
+    color: aliceblue;
+    text-align: justify;
+}
+
+.voltar button {
+    font-weight: normal;
+    color: aliceblue;
+    font-size: 15px;
+}
+
+.propaganda {
+    margin-top: 20px;
+    overflow: hidden;           
+    width: 100%;
+    max-height: 400px;              
+    background-color: #15ad61;
+    position: relative;
+}
+
+.carrossel {
+    display: flex;
+    width:max-content;         
+    animation: scroll 30s linear infinite;
+}
+
+.banner img {
+    width: 100%;           
+    height: 200px;                    
+    display: block;
+    transition: transform 0.5s ease; 
+    cursor: pointer;
+}
+
+.fundo img:hover {
+    transform: scale(1.04); 
+}
+
+
+/* Animação contínua */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}   
+
+}
+
+@media (max-width: 431px) {
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}
+
+.barra_lateral {
+    display: block;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1024px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+    margin-left: 80px;
+}
+
+.logo {
+    width: 60px;
+    padding-top: 10px;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.titulo {
+    font-size: 30px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+    display: none;
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.cabeçalho .pesquisa {
+    position: relative;
+    color: aliceblue;
+    width: 220px;
+    height: 50px;
+    margin: 1.5%;
+    left: 30px;
+}
+
+.pesquisa {
+    padding-top: 18px;
+}
+
+.pesquisa input {
+    width: 80%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid aliceblue;
+    border-radius: 40px;
+    font-size: 16px;
+    color: aliceblue;
+    padding: 0% 0px 0px 45px;
+}
+
+.pesquisa input::placeholder {
+    color: rgba(240, 248, 255, 0.466);
+}
+
+.pesquisa i {
+    position: absolute;
+    left: 15px;
+    font-size: 25px;
+    top: 50%;
+}
+
+.entrar {
+    color: aliceblue;
+    width: 450px;
+    text-align: right;
+    font-size: 20px;
+    padding: 30px;
+    display: none;
+}
+
+.entrar a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.entrar i {
+    position: relative;
+    font-size: 25px;
+    top: 15%;
+}
+
+.fundo {
+    background-color: rgba(0, 109, 67);
+}
+
+.fundo button  {
+    background-color: rgb(9, 75, 53);
+    width: 200px;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin: 20px;
+}
+
+.fundo button p {
+    font-size: 20px;
+    color: aliceblue;
+    font-weight: bold;
+}
+
+.bg {
+    background-color: #12221a;
+    height: 400px;
+}
+
+.propagana {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.banner img {
+    height: 200px;
+}
+
+.capas {
+    display: flex;
+    gap: 40px;
+    margin: 41px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.capas a {
+    background-color: rgba(0, 0, 0, 0.603);
+    max-width: 112px;
+    height: 215px;
+    border: 1px solid rgba(255, 238, 0, 0.568);
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.capas figcaption {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.capas p {
+    color: rgba(240, 248, 255, 0.315);
+    font-size: 12px;
+}
+
+.capas h4 {
+    color: rgb(255, 230, 0);
+    font-size: 10px;
+}
+
+.capas h1 {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.capas img {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rodape p {
+    color: aliceblue;
+    text-align: justify;
+}
+
+.voltar button {
+    font-weight: normal;
+    color: aliceblue;
+    font-size: 15px;
+}
+
+.propaganda {
+    margin-top: 20px;
+    overflow: hidden;           
+    width: 100%;
+    max-height: 400px;              
+    background-color: #15ad61;
+    position: relative;
+}
+
+.carrossel {
+    display: flex;
+    width:max-content;         
+    animation: scroll 30s linear infinite;
+}
+
+.banner img {
+    width: 100%;           
+    height: 200px;                    
+    display: block;
+    transition: transform 0.5s ease; 
+    cursor: pointer;
+}
+
+.fundo img:hover {
+    transform: scale(1.04); 
+}
+
+
+/* Animação contínua */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}   
+
+}
+
+
+@media (max-width: 580px) {
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: rgb(9, 75, 53);
+}
+
+.barra_lateral {
+    display: block;
+}
+
+.header {
+    padding: 15px 0;
+    align-items: center;
+    position: relative;
+    top: 0;              /* Posiciona no topo */
+    padding: 20px;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.cabeçalho {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1024px;
+    max-height: 80px;
+    margin: 0 auto;
+    padding: 0px;
+    position: relative;
+    padding-top: 5px;
+    margin-left: 80px;
+}
+
+.logo {
+    width: 60px;
+    padding-top: 10px;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.titulo {
+    font-size: 30px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.titulo a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.cabeçalho .pesquisa {
+    position: relative;
+    color: aliceblue;
+    width: 220px;
+    height: 50px;
+    margin: 1.5%;
+    left: 30px;
+}
+
+.pesquisa {
+    padding-top: 13px;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid aliceblue;
+    border-radius: 40px;
+    font-size: 16px;
+    color: aliceblue;
+    padding: 0% 0px 0px 45px;
+}
+
+.pesquisa input::placeholder {
+    color: rgba(240, 248, 255, 0.466);
+}
+
+.pesquisa i {
+    position: absolute;
+    left: 15px;
+    font-size: 25px;
+    top: 50%;
+}
+
+.entrar {
+    color: aliceblue;
+    width: 450px;
+    text-align: right;
+    font-size: 20px;
+    padding: 30px;
+    display: none;
+}
+
+.entrar a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.entrar i {
+    position: relative;
+    font-size: 25px;
+    top: 15%;
+}
+
+.fundo {
+    background-color: rgba(0, 109, 67);
+}
+
+.fundo button  {
+    background-color: rgb(9, 75, 53);
+    width: 200px;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin: 20px;
+}
+
+.fundo button p {
+    font-size: 20px;
+    color: aliceblue;
+    font-weight: bold;
+}
+
+.bg {
+    background-color: #12221a;
+    height: 400px;
+}
+
+.propagana {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    padding-left: 50%;
+    padding-right: 50%;
+}
+
+.banner img {
+    height: 200px;
+}
+
+.capas {
+    display: flex;
+    gap: 40px;
+    margin: 41px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.capas a {
+    background-color: rgba(0, 0, 0, 0.603);
+    max-width: 122px;
+    height: 275px;
+    border: 1px solid rgba(255, 238, 0, 0.568);
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.capas figcaption {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-wrap: wrap;
+}
+
+.capas p {
+    color: rgba(240, 248, 255, 0.315);
+    font-size: 12px;
+}
+
+.capas h4 {
+    color: rgb(255, 230, 0);
+    font-size: 10px;
+}
+
+.capas h1 {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.capas img {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.rodape p {
+    color: aliceblue;
+    text-align: justify;
+}
+
+.voltar button {
+    font-weight: normal;
+    color: aliceblue;
+    font-size: 15px;
+}
+
+.propaganda {
+    margin-top: 20px;
+    overflow: hidden;           
+    width: 100%;
+    max-height: 400px;              
+    background-color: #15ad61;
+    position: relative;
+}
+
+.carrossel {
+    display: flex;
+    width:max-content;         
+    animation: scroll 30s linear infinite;
+}
+
+.banner img {
+    width: 100%;           
+    height: 200px;                    
+    display: block;
+    transition: transform 0.5s ease; 
+    cursor: pointer;
+}
+
+.fundo img:hover {
+    transform: scale(1.04); 
+}
+
+
+/* Animação contínua */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); 
+    }
+}   
+
+}

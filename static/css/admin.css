@@ -1,0 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+
+    font-family: "Poppins", sans-serif;
+}   
+
+body {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://i.ibb.co/1fzCm9rV/backgroundadmin.png");
+  background-repeat: repeat;
+  background-size: 800px 800px;
+  animation: deslizar 40s linear infinite;
+  filter: blur(12px);
+  z-index: -1;
+}
+
+@keyframes deslizar {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 800px 800px;
+  }
+}
+
+.fundo {
+    background-color: rgb(9, 75, 53);
+    color: white;
+    text-align: center;
+}
+
+.fundo h1 {
+    font-size: 35px;
+    padding-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 5px 5px rgb(46, 41, 0);
+}
+
+.fundo img {
+    top: 20px;
+    left: 20px;
+    width: 150px;
+    position: absolute
+}
+
+.textoli{
+
+    width: 100px;
+    text-align: center;
+
+}
+
+/* Tabela de usuários */
+.tabela-usuarios {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #222;
+    color: white;
+    border: 1px solid #04180f;
+    box-shadow: 0 0 15px #ffffff44;
+}
+
+/* Células e cabeçalhos */
+.tabela-usuarios th, .tabela-usuarios td {
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    text-align: center;
+}
+
+/* Cabeçalho verde */
+.tabela-usuarios th {
+    background-color: rgba(0, 109, 67);
+    color: rgba(255, 255, 255, 0.849);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+/* Efeito hover */
+.tabela-usuarios tr:hover {
+    background-color: #882121;
+    transition: 0.2s;
+}
+
+.buttonb {
+    background-color: rgba(0, 109, 67);
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0px;
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    transition: transform 0.5s ease;
+    margin: 1px;
+}
+
+.buttonx {
+    background-color: rgba(0, 109, 67);
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0px;
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    transition: transform 0.5s ease;
+    margin: 1px;
+}
+
+.buttonz {
+    background-color: rgba(0, 109, 67);
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0px;
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    transition: transform 0.5s ease;
+    margin: 1px;
+}
+
+.buttony {
+    background-color: rgba(0, 109, 67);
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0px;
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    transition: transform 0.5s ease;
+    margin: 1px;
+}
+
+.buttonm {
+    background-color: #222;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 0px;
+    border: 1px solid rgb(0, 180, 156);
+    padding: 12px;
+    transition: transform 0.5s ease;
+    margin: 1px;
+}
+
+
+.buttonb i {
+    color: aliceblue;
+    font-size: 22px;
+}
+
+.buttonx i {
+    color: aliceblue;
+    font-size: 22px;
+}
+
+.buttonz i {
+    color: aliceblue;
+    font-size: 22px;
+}
+
+.buttony i {
+    color: aliceblue;
+    font-size: 22px;
+}
+
+.buttonm i {
+    color: #e41010ad;
+    font-size: 22px;
+}
+
+.buttonb:hover {
+    background-color: #e41010ad;
+    transition: 0.2s;
+    transform: scale(1.10); 
+}   
+
+.buttonx:hover {
+    background-color: #0cfd34b9;
+    transition: 0.2s;
+    transform: scale(1.10); 
+}
+
+.buttonz:hover {
+    background-color: rgb(0, 180, 156);
+    transition: 0.2s;
+    transform: scale(1.10); 
+}
+
+.buttony:hover {
+    background-color: rgb(20, 20, 20);
+    transition: 0.2s;
+    transform: scale(1.10); 
+}
+
+.buttonm:hover {
+    background-color: #e41010ad;
+    transition: 0.2s;
+}

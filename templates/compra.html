@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Keymon - finalizar compra </title>
+        <link rel="icon" type="image/png" href="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/compra.css') }}">
+        <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+        <link href='https://cdn.boxicons.com/3.0.3/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+    </head>
+
+    <body>
+        
+        <div class="cabeçalho">
+            <div class="logo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> <img src="https://i.ibb.co/2YKRhGqs/logocolorida.png"> </a> </div>
+            <div class="titulo"> <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> Keymon </a> </div>
+        </div>
+
+        <div class="wrapper">
+            <h1>Finalizar Compra <i class="bxr bx-shopping-bag"> </i> </h1> 
+                <div class="info-jogo">
+                    <p>{% for item in itens %}
+                            {{ item.titulo }} x {{ item.quantidade }} 
+                        {% endfor %}</p>
+                </div>
+                
+                <div class="metodos-pagamento">
+                    <h3>Metódos de pagamento</h3>
+                    <p style="font-size: 30px;">
+                        <img src="https://vectorseek.com/wp-content/uploads/2023/08/Mercado-Pago-Logo-Vector.svg-1-1.png" alt="Pix" width="100">
+                    </p>
+                </div>
+
+                {% if itens %}
+                    <div class="total-compra">
+                        Total a pagar: R$ {{ '%.2f' % total }}
+                    </div>
+
+                    <form action="{{ url_for('pagamento') }}" method="post">
+                        <button class="btn" type="submit">Pagar com Mercado Pago</button>
+                    </form>
+                {% endif %}
+        </div>
+    </body>
+
+    

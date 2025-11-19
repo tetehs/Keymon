@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Keymon - Perfil</title>
+        <link rel="icon" type="image/png" href="https://i.ibb.co/2YKRhGqs/logocolorida.png">
+        {% if 'usuario' in session and session['status'] in ['admin','mod'] %}
+            <title>Admin = Perfil</title>
+            <link rel="icon" type="image/png" href="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+        {% endif %}   
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+        <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    </head>
+
+    <body>
+        <label class="barra_lateral">
+            <input type="checkbox">
+            <div class="toggle">
+                <span class="top_line common"></span>
+                <span class="middle_line common"></span>
+                <span class="bottom_line common"></span>
+            </div>
+            <div class="slide">
+                <h1> MENU </h1>
+                <ul>
+                    <li><a href="{{url_for('carrinho')}}"> <i class='bxr bx-cart'></i> carrinho </a></li>
+                    {% if 'usuario' in session %}
+                        <li><a href=""> <i class='bx bxs-user'></i> {{session.usuario}} </a></li>
+                        <li><a href="{{ url_for('logout') }}" class="botao-logout"> <i class="bxr bx-arrow-out-right-square-half"></i> Sair </a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}"> <i class='bx bxs-user'></i> Login </a></li>
+                        <li><a href="{{ url_for('registro') }}"> <i class='bxr bx-user-plus'></i> Registrar-se </a></li>
+                    {% endif %}
+                </ul>
+            </div>   
+        </label>
+
+        <div class=".header"> 
+            <div class="cabeçalho">
+                {% if 'usuario' in session and session['id_usuario'] > 11 %}
+                    <div class="logoperfil">
+                        <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}">
+                            <img src="https://i.ibb.co/2YKRhGqs/logocolorida.png">
+                        </a>
+                    </div>
+                    <div class="titulo">
+                        <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> Keymon </a>
+                    </div>
+                {% elif 'usuario' in session and session['id_usuario'] %}
+                    <div class="logo">
+                        <a href="{{ url_for('admin', usuario=session['usuario']) }}">
+                            <img src="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+                        </a>
+                    </div>  
+                    <div class="titulo">
+                        <a href="{{ url_for('admin', usuario=session['usuario']) }}"> Admin </a>
+                    </div>
+                {% else %}
+                    <div class="logo">
+                        <a href="{{url_for('feed')}}">
+                            <img src="https://i.ibb.co/2YKRhGqs/logocolorida.png">
+                        </a>
+                    </div>
+                    <div class="titulo">
+                        <a href="{{url_for('feed')}}"> Keymon </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="fundo_perfil">
+               <!-- 🔹 IMAGEM DE PERFIL -->
+            <div class="imagem-perfil">
+                {% if usuario.imagem_perfil %} 
+                    <img src="{{ url_for('static', filename='uploads/' + usuario.imagem_perfil) }}" alt="Imagem de Perfil" id="imagem-perfil">
+                {% else %} 
+                    <img src="{{ url_for('static', filename='uploads/logocolorida.png') }}" alt="Imagem de Perfil" id="imagem-perfil">
+                {% endif %}
+            </div>
+            
+            
+    <div class="logado_perfil">
+    <p>@{{ usuario.usuario }}</p> </div>
+
+    <div class="logado_perfilnome">
+    <p>{{ usuario.nome }}</p>
+    </div>
+
+    <div class="logado_perfil">
+    <p>\{{ usuario.email }}</p> </div>
+
+        
+
+
+
+            
+
+
+
+            <!-- 🔹 FORMULÁRIO DE UPLOAD -->
+            <form action="{{ url_for('upload_imagem_perfil') }}" method="POST" enctype="multipart/form-data">
+                <label for="arquivo" class="botao-arquivo">Escolher imagem</label>
+                <input type="file" name="imagem" id="arquivo" accept="image/*">
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </body>
+</html>

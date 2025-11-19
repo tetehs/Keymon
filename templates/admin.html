@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Tabela de usuarios</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/GfQqM9hg/keymon-admin.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+            </head>
+                <body class="fundo"> 
+                    <a href="{{ url_for('feed_usuario', usuario=session['usuario']) }}"> <img src="https://i.ibb.co/GfQqM9hg/keymon-admin.png"> </a>
+                    <h1> Menu Admin Keymon </h1>
+
+                <table class="tabela-usuarios">
+                        
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Nome Compelto</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Funções</th>
+                        </tr>
+                        
+                        {% for usuarios in usuarios %}
+                            <tr>
+                                <td>{{usuarios.id_usuario}}</td>
+                                <td>{{usuarios.usuario}}</td>
+                                <td>{{usuarios.nome}}</td>
+                                <td>{{usuarios.email}}</td>
+                                <td>{{usuarios.status}} </td>
+                                <td>
+                                    {% if 'usuario' in session and session['status'] in ['admin'] %}
+                                        
+                                        {% if usuarios.status not in ['cliente','admin','mod'] %}
+                                            <form action="{{ url_for('reativar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonx" type="submit"> <i class="bxr bx-user-check" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['inativo','admin','mod'] %}
+                                            <form action="{{ url_for('inativar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonb" type="submit"> <i class="bxr bx-user-minus" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['admin'] %}
+                                            <form action="{{ url_for('deletar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttony" type="submit" onclick="return confirm('Tem certeza que deseja deletar este usuário? Essa ação não pode ser desfeita!');"> <i class="bxr bx-user-x" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['admin','cliente','inativo'] %}
+                                            <form action="{{ url_for('definir_cliente', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonx" type="submit"> <i class="bxr bx-user-circle" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+
+                                        {% if usuarios.status not in ['admin','mod'] %}
+                                            <form action="{{ url_for('definir_moderador', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonz" type="submit"> <i class="bxr bx-globe-alt" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+
+                                    {% elif 'usuario' in session and session['status'] in ['mod'] %}
+
+                                        {% if usuarios.status not in ['cliente','admin','mod'] %}
+                                            <form action="{{ url_for('reativar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonx" type="submit"> <i class="bxr bx-user-check" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['inativo','admin','mod'] %}
+                                            <form action="{{ url_for('inativar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonb" type="submit"> <i class="bxr bx-user-minus" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['admin','mod'] %}
+                                            <form action="{{ url_for('deletar_usuario', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttony" type="submit" onclick="return confirm('Tem certeza que deseja deletar este usuário? Essa ação não pode ser desfeita!');"> <i class="bxr bx-user-x" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+                                        
+                                        {% if usuarios.status not in ['admin','cliente','inativo','mod'] %}
+                                            <form action="{{ url_for('definir_cliente', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonx" type="submit"> <i class="bxr bx-user-circle" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+
+                                        {% if usuarios.status not in ['admin','mod'] %}
+                                            <form action="{{ url_for('definir_moderador', id=usuarios.id_usuario) }}" method="POST" style="display:inline;">
+                                                <button class="buttonz" type="submit"> <i class="bxr bx-globe-alt" > </i> </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="buttonm"> <i class="bxr bx-block"></i> </button>
+                                        {% endif %}
+
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                </table>
+                
+                </body>
+            </html>
